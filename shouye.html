@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASMEE 网站</title>
+    <link rel="stylesheet" href="header.css">
+    <script src="./echarts.js"></script>
+    <script src="./jquery.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><i>VARA</i>db</div>
+                <div class="menue">
+                <ul class="menu">
+                    <li class="active"><a href="./shouye.html">Home</a></li>
+                    <li><a href="./首页-browse.html">Browse</a></li>
+                    <li><a href="./search.html">Search</a></li>
+                    <li><a href="#">Analysis <span class="sp"></span></a>
+                    <ul>
+                       <li><a href="./analysis1.html">Novel variant annotation</a></li>
+                        <li><a href="./analysis2.html">Pathway downstream analysis</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="./Genome-Brower.html">Genome-Browser</a></li>
+                    <li><a href="./statistics.html">Statistics</a></li>
+                    <li><a href="#">Download</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./help.html">Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="po"></div>
+        <div class="box1">
+            <div class="con1">
+                <div class="title"><strong><span>VARAdb!</span></strong>v1.0</div>
+                <p><strong>A var</strong>iation <strong>a</strong>nnotation <strong>d</strong>ata<strong>b</strong>ase for human</p>
+                <div class="pto">
+                    <div class="container1">
+                        <div class="swip"><img src="./2.png" alt=""></div>
+                        <div class="swip"><img src="./3.png" alt=""></div>
+                        <div class="swip"><img src="./4.png" alt=""></div>
+                        <div class="swip"><img src="./5.png" alt=""></div>
+                        <div class="swip"><img src="./6.png" alt=""></div>
+                        <div class="swip"><img src="./7.png" alt=""></div>
+                        <div class="swip"><img src="./8.png" alt=""></div>
+                        <div class="swip"><img src="./2.png" alt=""></div>
+                    </div>
+                </div>
+            </div>
+            <div class="con2">
+                <h1>What is VARAdb?</h1>
+                <p>Here, we developed a comprehensive human variation annotation database (VARAdb, http://www.licpathway.net/VARAdb), which aims to provide a large
+                     number of variations and annotate their potential roles with a large amount of regulatory information. The current version of VARAdb cataloged a total
+                      of <span>577,283,813</span> variations and provided five annotation sections including <span>‘Variation information’</span>, <span>‘Regulatory information’, ‘Related genes’</span>, 
+                      <span>‘Chromatin accessibility’</span> and <span>‘Chromatin interaction’</span>, with significantly more information than similar databases. The information includes motif 
+                      changes, risk SNPs, LD SNPs, eQTLs, clinical variant-drug-gene pairs, sequence conservation, somatic mutations, enhancers, super enhancers, promoters,
+                       TFs, ChromHMM states, histone modifications, ATAC accessible regions and chromatin interactions from Hi-C and ChIA-PET.<br>
+                     <span>Importantly, we considered two types of variation related genes</span>: 1) variation that sets in enhancer may associate with enhancer target genes 
+                     predicted by Lasso method; 2) variation related genes based on distance. In addition, VARAdb can prioritize variations based on score, annotate novel 
+                     variants and perform pathway downstream analysis conveniently. Together, VARAdb is a user-friendly database to query, browse and visualize variations 
+                     of interest. We believe VARAdb will help obtain perspectives on the regulation of variations in complex diseases.</p>
+            </div>
+        </div>
+        <div class="box2">
+            <div class="zi">
+                <h1>Collection of variations</h1>
+                <p>We have not only collected the variation from dbSNP but also multiple other resources. Notably, <span>577,098,938</span> SNVs were collected from 
+                    dbSNP v151 and <span>79,482,384</span> common SNPs were collected from the 1000 Genomes Project. Each common SNP from the 1000 Genomes Project has at
+                     least one 1000 Genomes population with a minor allele of frequency ≥ 1%. Millions of LD SNPs of five super-populations 
+                     (<span>4,477,132</span> from African;<span> 4,548,152</span> from Ad Mixed American; <span>3,693,208</span> from East Asian; <span>4,011,947</span> from European; and <span>3,838,175</span> from South Asian) 
+                     were calculated using phased genotype information accompanying the 1000 Genomes Project phase 3. In addition, we integrated <span>1,515,001</span> risk SNPs 
+                     from the GWAS Catalog, GWASdbv2.0, GAD, Johnson and O'Donnell, and GRASP v2.0. We also obtained <span>3,998,301</span> eQTLs from GTEx v7, PancanQTL, 
+                     and HaploReg v4.1.</p>
+            </div>
+            <div id="main2" style="height:350px;width:450px;float:right"></div>
+        </div>
+        <div class="box3">
+            <div class="zifu">
+                <img src="./11.png" alt="">
+                <span>Note: We calculated score of the variation that means how many categories the variation associated with. Each variationis scored based on its annotated records on nine annotation categories: risk SNP, eQTL, motif change, conservation, enhancer and super enhancer, promoter, TF binding, ATAC accessible region and Hi-C.</span>
+            </div>
+            <div class="tu"><img src="./12.png" alt=""> </div>
+        </div>
+        <div class="box4">
+            <div class="top">
+                <img src="./11.png" alt="">
+                <span> Note: VARAdb provides 5 annotation sections for the cataloged and novel variations. These sections are shown as below.</span>
+            </div>
+            <div class="container">
+                <div class="con1">
+                    <div class="zi"><strong>Regulatory infomation</strong></div>
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/TF.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/super_enhancer.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/promoter.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/histone.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/Enhancer.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/Enhancer.svg" alt="">
+                </div>
+                <div class="con2">
+                    <div class="pic1"><b><h5>Related genes</h5></b>
+                    <img src="	http://www.licpathway.net/VARAdb/public/img/analysis/gene.svg" alt="">
+                    </div>
+                    <div class="pic2">
+                        <b><h5>Chromatin accessibility</h5></b>
+                        <img src="http://www.licpathway.net/VARAdb/public/img/analysis/Accessible_chromatin.svg" alt="">
+                    </div>
+                    <div class="pic3">
+                        <b><h5>Chromatin interaction</h5></b>
+                        <img src="	http://www.licpathway.net/VARAdb/public/img/analysis/chromatin_interaction.svg" alt="">
+                    </div>
+                </div>
+                <div class="con3">
+                    <b><h5>Variation information</h5></b>
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/GWAS.svg" alt="">
+                    <img src="	http://www.licpathway.net/VARAdb/public/img/analysis/eQTL.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/somatic_mutation.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/SNV.svg" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="box5">
+            <div class="tab">
+                <strong><p>Statistics Table</p></strong>
+                <table width="500" height="300" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td width="300">Variations</td>
+                            <td>577,283,813</td>
+                        </tr>
+                        <tr>
+                            <td>Enhancer sources</td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td>Enhancer number</td>
+                            <td>7,841,333</td>
+                        </tr>
+                        <tr>
+                            <td>Enhancer-Gene pairs</td>
+                            <td>5,880,825</td>
+                        </tr>
+                        <tr>
+                            <td>Enhancer-Gene pair sources</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>TF ChIP-seq sources</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>TF ChIP-seq samples</td>
+                            <td>7734</td>
+                        </tr>
+                        <tr>
+                            <td>TF number</td>
+                            <td>1261</td>
+                        </tr>
+                        <tr>
+                            <td>Promoter sources</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Promoter number</td>
+                            <td>6203292</td>
+                        </tr>
+                        <tr>
+                            <td>Pathway sources</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>Pathway number</td>
+                            <td>2880</td>
+                        </tr>
+                </table>
+                <p>Details please see Statistics</p>
+            </div>
+            <div class="tu">
+               <div id="main1" style="height:300px;width:350px;"></div>
+                <p>Note:Coding region variations account for ~1.79% of 577,283,813 variations. Among all variations, 10,386,595 are coding region variations, 
+                    566,895,064 are non-coding variations and 2,154 are other variations.</p>
+            </div>
+        </div>
+       <div class="xian"> <hr style="height:15px;border-radius: 15px;border:none; border-top: 3px solid #1D3D70;"></div>
+        <div class="box6">
+           <div class="titl"><strong><p>Sister Projects</p></strong></div>
+           <div class="contact1">
+            <div class="b1"> <a href="">SEdb</a><br><p>SEdb: The comprehensive human Super-Enhancer databasebr</p></div>
+            <div class="b1"><a href="">SEanalysis</a><br><p>SEanalysis: a web tool for super-enhancer associated regulatory analysis</p></div>
+           </div>
+           <div class="contact2">
+            <div class="b1"><a href=""> KnockTF</a><br><p>KnockTF: a comprehensive human gene expression profile database with knockdown/knockout of transcription factors</p></div>
+            <div  class="b1"><a href="">ENdb</a><br><p>ENdb: An experimentally supported enhancer database for human and mouse</p></div>
+           </div>
+           <div class="contact3">
+            <div class="b1"><a href="">TRlnc</a><br><p>TRlnc: A comprehensive database of human transcriptional regulation of lncRNAs</p></div>
+            <div class="b1"><a href="">TRCirc</a><br><p>TRCirc: a resource for transcriptional regulation information of circRNAs</p></div>
+           </div>
+           <div class="contact4">
+            <div class="b1"><a href="">ATACdb</a><br><p>ATACdb: A comprehensive human chromatin accessibility database</p></div>
+            <div class="b1"><a href="">LncSEA</a><br><p>LncSEA: A comprehensive human lncRNA sets resource and enrichment analysis platform</p></div>
+           </div>
+        </div>
+         <div class="xian"> <hr style="height:15px;border-radius: 15px;border:none; border-top: 3px solid #1D3D70;"></div>
+         <div class="box7">
+            <div class="p1">
+                <h4>News and Updates</h4>
+                <p style="height:20%"> 2020.10 VARAdb is accepted by Nucleic Acids Research</p>
+                <p style="height:20%"> 2020.05 Browse page is designed</p>
+                <p style="height:20%">2019.12 The database is online</p>
+                <p style="height:20%"> 2019.09 Database construction</p>
+            </div>
+            <div class="p2">
+                <h4>For publication of results please cite the following article</h4>
+                <p>Pan Q, Liu YJ, Bai XF, Han XL, Jiang Y, Ai B, Shi SS, Wang F, Xu MC, Wang YZ, Zhao J, Chen JX, Zhang J, Li XC, Zhu J, Zhang GR, Wang QY,
+                     Li CQ. VARAdb: a comprehensive variation annotation database for human. Nucleic Acids Res. 2020 Oct 23:gkaa922. doi: 10.1093/nar/gkaa922. 
+                     Epub ahead of print. PMID: 33095866.</p>
+            </div>
+         </div>
+    </section>
+    <footer>
+        <div class="cen">
+        <div class="c1"> 
+            <a href="shouye.html">Home</a><br>
+            <a href="">Browse</a><br>
+            <a href="">Search</a>
+        </div>    
+        <div class="c2">
+            <a href="">Download</a><br>
+            <a href="">Statistics</a><br>
+            <a href="">Genome-Browser</a>
+        </div>    
+        <div class="c3">
+            <a href="">Contact</a><br>
+            <a href="">help</a>
+        </div>    
+        <div class="c4">
+            <a href="">黑ICP备16009434号-1</a><br>
+            <b>Copyright © HMU</b><br>
+            <a href="" class="a1">Li C Lab</a>
+        </div>    
+        <div class="c5"><a href="shouye.html">Back to top</a></div>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+         var myChart = echarts.init(document.getElementById('main1'));
+
+      // 指定图表的配置项和数据
+      var 
+option = {
+  title: {
+    left: 'center'
+  },
+  tooltip: {
+    trigger: 'item'
+  },
+  series: [
+    {
+      name: 'Access From',
+      type: 'pie',
+      radius: '50%',
+      data: [
+        { value: 0, name: 'other variation'},
+        { value: 1.799, name: 'coding region variation'},
+        { value: 98.201, name: 'Non-coding variation' },
+
+      ],
+      emphasis: {
+        itemStyle: {
+          shadowBlur: 10,
+          shadowOffsetX: 0,
+          shadowColor: 'rgba(0, 0, 0, 0.5)'
+        }
+      }
+    }
+  ]
+};
+      // 使用刚指定的配置项和数据显示图表。
+      myChart.setOption(option);
+    </script>
+    <script type="text/javascript">
+          var myChart2 = echarts.init(document.getElementById('main2'));
+
+      // 指定图表的配置项和数据
+      var option = {
+  legend: {},
+  tooltip: {},
+  dataset: {
+    dimensions: ['product', 'Non-coding variation', 'coding region variation'],
+    source: [
+      { product: 'score=0', "Non-coding variation": 73406402, 'coding region variation' :162039},
+      { product: 'score=1', "Non-coding variation": 139680082, 'coding region variation': 741640 },
+      { product: 'score=2',"Non-coding variation": 219828529, 'coding region variation': 2540333},
+      { product: 'score=3', "Non-coding variation": 101241818,'coding region variation': 3585075 },
+      { product: 'score=4',"Non-coding variation": 28098796, 'coding region variation': 2290692},
+      { product: 'score=5',"Non-coding variation": 4248724, 'coding region variation': 845595},
+      { product: 'score=6',"Non-coding variation": 362006, 'coding region variation': 212419},
+      { product: 'score=7',"Non-coding variation": 26583, 'coding region variation': 8255},
+      { product: 'score=8',"Non-coding variation": 2083, 'coding region variation': 504},
+      { product: 'score=9',"Non-coding variation": 43, 'coding region variation': 45},
+    ]
+  },
+  xAxis: { type: 'category' },
+  yAxis: {},
+  // Declare several bar series, each will be mapped
+  // to a column of dataset.source by default.
+  series: [{ type: 'bar' }, { type: 'bar' }, { type: 'bar' }]
+};
+ myChart2.setOption(option);
+    </script>
+    <script>
+        $('.menu li:nth-child(4)').click(function(){
+            $('.menu ul').toggleClass('active')
+        })
+        
+    </script>
+</body>
+</html>

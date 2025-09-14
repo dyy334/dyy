@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./search.css">
+    <script src="./echarts.js"></script>
+    <script src="./jquery.js"></script>
+</head>
+<body>
+     <header>
+        <div class="container">
+            <div class="logo"><i>VARA</i>db</div>
+                <div class="menue">
+                <ul class="menu">
+                    <li><a href="./shouye.html">Home</a></li>
+                    <li><a href="./首页-browse.html">Browse</a></li>
+                    <li class="active"><a href="./search.html">Search</a></li>
+                    <li><a href="#">Analysis <span class="sp"></span></a>
+                    <ul>
+                        <li><a href="./analysis1.html">Novel variant annotation</a></li>
+                        <li><a href="./analysis2.html">Pathway downstream analysis</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="./Genome-Brower.html">Genome-Browser</a></li>
+                    <li><a href="./statistics.html">Statistics</a></li>
+                    <li><a href="#">Download</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./help.html">Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="po"></div>
+           <div class="box1">
+                <div class="list1">
+                    <a href=""><img src="./15.png" alt=""><span>Search by rsID or location</span></a>
+                </div>
+                <div class="list2">
+                   <div class="le">
+                    <h4 style="color:red">Tips:</h4>
+                    <p>Fitstly, please choose one 'Input type', and then provide your variations (max to 100) or a genomic location (chrN:start-end).</p>
+                    <div class="kuang">
+                        <div class="sou"><b>Input Type</b></div>
+                         <select name="" id="">
+                            <option value="">rsIDs</option>
+                            <option value="">one genomic location</option>
+                        </select>
+                    </div>
+                    <textarea name="" id=""></textarea>
+                    <div class="xuan">
+                        <input type="radio" style="display: inline-block;position: relative;top: 1px;">
+                        <b>upload a text file</b>
+                        <input type="file" style="display: inline-block;position: relative;top: 1px;width: 170px;">
+                        <button type="button"><span><b><a href="">Example of Upload File</a></b></span></button>
+                    </div>
+                    <button type="button" class="btn1">submit</button>
+                    <button type="button" class="btn2">reset</button>
+                    <button type="button" class="btn3">example</button>
+                </div>
+                <div class="rigb" id="main3">
+                </div>
+                </div>
+           </div>
+
+        <section>
+             <footer>
+        <div class="cen">
+        <div class="c1"> 
+            <a href="shouye.html">Home</a><br>
+            <a href="">Browse</a><br>
+            <a href="">Search</a>
+        </div>    
+        <div class="c2">
+            <a href="">Download</a><br>
+            <a href="">Statistics</a><br>
+            <a href="">Genome-Browser</a>
+        </div>    
+        <div class="c3">
+            <a href="">Contact</a><br>
+            <a href="">help</a>
+        </div>    
+        <div class="c4">
+            <a href="">黑ICP备16009434号-1</a><br>
+            <b>Copyright © HMU</b><br>
+            <a href="" class="a1">Li C Lab</a>
+        </div>    
+        <div class="c5"><a href="./search.html">Back to top</a></div>
+        </div>
+    </footer>
+    <script type="text/javascript">
+         var myChart3 = echarts.init(document.getElementById('main3'));
+
+      // 指定图表的配置项和数据
+      var option = {
+  legend: {},
+  tooltip: {},
+  dataset: {
+    dimensions: ['product', 'Non-coding variation', 'coding region variation'],
+    source: [
+      { product: 'score=0', "Non-coding variation": 73406402, 'coding region variation' :162039},
+      { product: 'score=1', "Non-coding variation": 139680082, 'coding region variation': 741640 },
+      { product: 'score=2',"Non-coding variation": 219828529, 'coding region variation': 2540333},
+      { product: 'score=3', "Non-coding variation": 101241818,'coding region variation': 3585075 },
+      { product: 'score=4',"Non-coding variation": 28098796, 'coding region variation': 2290692},
+      { product: 'score=5',"Non-coding variation": 4248724, 'coding region variation': 845595},
+      { product: 'score=6',"Non-coding variation": 362006, 'coding region variation': 212419},
+      { product: 'score=7',"Non-coding variation": 26583, 'coding region variation': 8255},
+      { product: 'score=8',"Non-coding variation": 2083, 'coding region variation': 504},
+      { product: 'score=9',"Non-coding variation": 43, 'coding region variation': 45},
+    ]
+  },
+  xAxis: { type: 'category' },
+  yAxis: {},
+  // Declare several bar series, each will be mapped
+  // to a column of dataset.source by default.
+  series: [{ type: 'bar' }, { type: 'bar' }, { type: 'bar' }]
+};
+ myChart3.setOption(option);
+    </script>
+     <script>
+        $('.menu li:nth-child(4)').click(function(){
+            $('.menu ul').toggleClass('active')
+        })
+        
+    </script>
+</body>
+</html>

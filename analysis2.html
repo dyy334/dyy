@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./analysis2.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><i>VARA</i>db</div>
+                <div class="menue">
+                <ul class="menu">
+                    <li><a href="./shouye.html">Home</a></li>
+                    <li><a href="./首页-browse.html">Browse</a></li>
+                    <li><a href="./search.html">Search</a></li>
+                    <li  class="active"><a href="#">Analysis <span class="sp"></span></a>
+                    <ul>
+                        <li><a href="./analysis1.html">Novel variant annotation</a></li>
+                        <li><a href="./analysis2.html">Pathway downstream analysis</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="./Genome-Brower.html">Genome-Browser</a></li>
+                    <li><a href="./statistics.html">Statistics</a></li>
+                    <li><a href="#">Download</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./help.html">Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="po"><img src="./17.png" alt=""></div>
+        <div class="z1"><h3 style="margin-left: 20px;"> Pathway downstream analysis</h3></div>
+        <div class="tu">
+            <div class="form1">
+                <form action="">
+                    <b>Databases Select All   <input type="checkbox" checked></b>
+                    <table border="1" cellspacing="0" cellpadding="0">
+                        <tr>
+                            <td style="width: 70px;padding-left: 10px;"><label for="check"><input type="checkbox" checked>KEGG</label></td>
+                            <td style="padding-left: 10px;"><label for="check"><input type="checkbox" checked>NetPath</label></td>
+                            <td style="padding-left: 10px;"><label for="check"><input type="checkbox" checked>Reactome</label></td>
+                            <td style="padding-left: 10px;"><label for="check"><input type="checkbox" checked>WikiPathways</label></td>
+                            <td style="padding-left: 10px;"><label for="check"><input type="checkbox" checked>PANTHER</label></td>
+                        </tr>
+                        <tr>
+                             <td style="padding-left: 10px;"><label for="check"><input type="checkbox" checked>PID</label></td>
+                             <td style="padding-left: 10px;"><label for="check"><input type="checkbox" checked>HumanCyc</label></td>
+                             <td style="padding-left: 10px;"><label for="check"><input type="checkbox" checked>CTD</label></td>
+                             <td style="padding-left: 10px;"><label for="check"><input type="checkbox" checked>SMPDB</label></td>
+                             <td style="padding-left: 10px;"><label for="check"><input type="checkbox" checked>INOH</label></td>
+                        </tr>
+                    </table>
+                    <p><b>Genes:</b></p>
+                    <textarea name="" id=""></textarea>
+                    <br>
+                    <input type="radio"><b>upload a file:</b><input type="file">
+                    <button type="button"><span><b><a href="">Example of Upload File</a></b></span></button><br>
+                    <p><b>Threshold:</b></p>
+                    <div class="sou">
+                        <div><input type="text" placeholder="0.05" style="width:400px;height:25px;"></div>
+                        <div style="width:146px;height:30px; background-color: black;color: white;line-height: 30px;"> <input type="checkbox" checked style="margin-left: 15px;">FDR Adjust</div>
+                    </div>
+                    <p><b>GeneNumber:</b></p>
+                    <div class="sou1">
+                        <span>min-count</span>
+                        <input type="text" placeholder="10">
+                        <span>max-count</span>
+                        <input type="text" placeholder="500">
+                    </div>
+                    <div class="btn">
+                             <button type="button" class="btn1">submit</button>
+                             <button type="button" class="btn2">reset</button>
+                             <button type="button" class="btn3">example</button>
+                        </div>
+                </form>
+            </div>
+            <div class="form2"><img src="./18.png" alt=""></div>
+        </div>
+        <div class="word1">
+            <h4><b>Function introductione:</b></h4>
+            <p>If users input an gene set (gene symbol), VARAdb will identify enriched pathways in up to 10 pathway databases.</p>
+            <div class="c1">
+                <p><b> 1) Databases: </b>Select at least one database of pathways.</p>
+                <p><b> 2) Genes:</b> Input a gene symbol set.</p>
+            </div>
+            <div class="c2">
+                <p><b>3) Threshold:</b> Set P-Value and FDR thresholds.</p>
+                <p><b>4) GeneNumber:</b> Limit the number range of genes in pathways.</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="cen">
+        <div class="c1"> 
+            <a href="shouye.html">Home</a><br>
+            <a href="">Browse</a><br>
+            <a href="">Search</a>
+        </div>    
+        <div class="c2">
+            <a href="">Download</a><br>
+            <a href="">Statistics</a><br>
+            <a href="">Genome-Browser</a>
+        </div>    
+        <div class="c3">
+            <a href="">Contact</a><br>
+            <a href="">help</a>
+        </div>    
+        <div class="c4">
+            <a href="">黑ICP备16009434号-1</a><br>
+            <b>Copyright © HMU</b><br>
+            <a href="" class="a1">Li C Lab</a>
+        </div>    
+        <div class="c5"><a href="./analysis2.html">Back to top</a></div>
+        </div>
+    </footer>
+</body>
+</html>

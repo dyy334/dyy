@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./browse.css">
+    <script src="./browse.js"></script>
+    <script src="./jquery.js"></script>
+    
+    <script type="text/javascript">
+        window.onload = function () {
+            initf();
+            setpage(1, 15);
+        }
+    </script>
+        <style>
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin: 20px 0;
+            font-size: 2.2rem;
+        }
+        
+        .description {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .control-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .control-table {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .control-title {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            text-align: center;
+        }
+        
+        .control-table-container {
+            overflow-x: auto;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        
+        .control-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .control-table th, .control-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .control-table th {
+            background-color: #e9ecef;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .control-table tr {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .control-table tr.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .control-table tr.active:hover {
+            background-color: #2980b9;
+        }
+        
+        .main-table-container {
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .main-table th, .main-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .main-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+            position: sticky;
+            top: 0;
+        }
+        
+        .main-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .main-table tr:hover {
+            background-color: #f1f8ff;
+        }
+        
+        .score-cell {
+            font-weight: 600;
+            text-align: center;
+            width: 80px;
+        }
+        
+        .score-8 { color: #27ae60; }
+        .score-7 { color: #f39c12; }
+        .score-6 { color: #e67e22; }
+        .score-5 { color: #e74c3c; }
+        .score-4 { color: #c0392b; }
+        
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4fc;
+            border-radius: 8px;
+        }
+        
+        .active-filter {
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .active-filter .remove {
+            margin-left: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+    
+        
+        @media (max-width: 1024px) {
+            .control-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .control-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-table th, .main-table td {
+                padding: 12px;
+            }
+            
+            .control-table th, .control-table td {
+                padding: 10px;
+            }
+        }
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .pagination-info {
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        .pagination-info strong {
+            color: #2c3e50;
+        }
+        
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .page-select {
+            padding: 6px 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background: white;
+        }
+        
+        .pagination-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .pagination-button {
+            padding: 6px 12px;
+            border: 1px solid #ced4da;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pagination-button:hover {
+            background: #e9ecef;
+        }
+        
+        .pagination-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        .pagination-input {
+            width: 50px;
+            padding: 6px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        .pagination-jump {
+            padding: 6px 12px;
+            border: 1px solid #3498db;
+            background: #3498db;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pagination-jump:hover {
+            background: #2980b9;
+        }
+        
+        .pagination-pages {
+            display: flex;
+            gap: 5px;
+            margin: 0 10px;
+        }
+        
+        .page-number {
+            padding: 6px 12px;
+            border: 1px solid #ced4da;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .page-number:hover, .page-number.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .filter-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            .pagination-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .pagination-controls {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    
+    </style>
+</head>
+<body>
+    <div class="f"></div>
+    <header>
+        <div class="container">
+            <div class="logo"><i>VARA</i>db</div>
+                <div class="menue">
+                <ul class="menu">
+                    <li><a href="./shouye.html">Home</a></li>
+                    <li  class="active"><a href="./首页-browse.html">Browse</a></li>
+                    <li><a href="./search.html">Search</a></li>
+                    <li><a href="#">Analysis <span class="sp"></span></a>
+                    <ul>
+                        <li><a href="./analysis1.html">Novel variant annotation</a></li>
+                        <li><a href="./analysis2.html">Pathway downstream analysis</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="./Genome-Brower.html">Genome-Browser</a></li>
+                    <li><a href="./statistics.html">Statistics</a></li>
+                    <li><a href="#">Download</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./help.html">Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="c">
+            <div class="c1">browse all variations</div>
+            <div class="c2">browse risk SNPs</div>
+        </div>
+        <div class="box1">
+            <img src="./11.png" alt="">
+            <span>Note: VARAdb supports to browse 577,283,813 variations. Among 577,283,813 variations, 10,386,595 are coding region variations,
+                 566,895,064 are non-coding variations and 2,154 are other variations. These variations are collected from dbSNP, 1000 Genomes Project, 
+                 GWAS Catalog, GWASdbv2.0, GAD, a study of Johnson and O'Donnell, GRASP v2.0, GTEx v7, PancanQTL and HaploReg v4.1. To browse quickly, 
+                 we divided variations to 24 files based on 24 chromosomes as showed below. Users can use left filtration options to select variations of interest.</span>
+        </div>
+         <div class="xian"> <hr style="height:15px;border:none; border-top: 3px solid #f3f5f9;"></div>
+         <div class="box2">
+            <div class="con1">
+                <a  class= "a b" href="">chr1</a>
+                <a  class= "a c" href="">chr2</a>
+                <a  class= "a c" href="">chr3</a>
+                <a  class= "a c" href="">chr4</a>
+                <a  class= "a c" href="">chr5</a>
+                <a  class= "a c" href="">chr6</a>
+                <a  class= "a c" href="">chr7</a>
+                <a  class= "a c" href="">chr8</a>
+                <a  class= "a c" href="">chr9</a>
+                <a  class= "a c" href="">chr10</a>
+                <a  class= "a c" href="">chr11</a>
+                <a  class= "a c" href="">chr12</a>
+            </div>
+            <div class="con2">
+                <a  class= "a c" href="">chr13</a>
+                <a  class= "a c" href="">chr14</a>
+                <a  class= "a c" href="">chr15</a>
+                <a  class= "a c" href="">chr16</a>
+                <a  class= "a c" href="">chr17</a>
+                <a  class= "a c" href="">chr18</a>
+                <a  class= "a c" href="">chr19</a>
+                <a  class= "a c" href="">chr20</a>
+                <a  class= "a c" href="">chr21</a>
+                <a  class= "a c" href="">chr22</a>
+                <a  class= "a c" href="">chr23</a>
+                <a  class= "a c" href="">chr24</a>
+            </div>
+         </div>
+          <div class="xian"> <hr style="height:15px;border:none; border-top: 3px solid #f3f5f9;"></div>
+          <div class="box3">
+            <div class="con1">
+                <div class="title1"><span>Score</span><img src="./14.png" alt=""></div>
+                 <table width="300px" cellspacing="0" cellpadding="0" id="ta1" >
+                    <tr  class="filter-option" data-filter="score" data-value="8">
+                            <td  width="150px">8</td>
+                            <td style="float: right;width:110px">73</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="score" data-value="7">
+                        <td>7</td>
+                        <td style="float: right;">1726</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="score" data-value="6">
+                        <td>6</td>
+                        <td style="float: right;">15325</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="score" data-value="5">
+                        <td>5</td>
+                        <td style="float: right;">286392</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="score" data-value="4">
+                        <td>4</td>
+                        <td style="float: right;">3231880</td>
+                    </tr>
+                 </table>
+                 <table width="300px" cellspacing="0" cellpadding="0" id="ta2" class="display">
+                    <tr class="filter-option" data-filter="score" data-value="3">
+                            <td  width="150px">3</td>
+                            <td style="float: right;width:110px">73</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="score" data-value="2">
+                        <td>2</td>
+                        <td style="float: right;">1726</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="score" data-value="1">
+                        <td>1</td>
+                        <td style="float: right;">15325</td>
+                    </tr>
+                 </table>
+                 
+                <div class="biao">
+                <ul>
+                    <li class="active">1</li>
+                    <li>2</li>
+                </ul>
+            </div>
+            <div class="title2">
+                <table width="300px" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td style="font-size: 20px;">Common SNP</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="commonSnp" data-value="Yes">
+                        <td width="150px">Yes</td>
+                        <td style="float: right;">2576259</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="commonSnp" data-value="No">
+                        <td>No</td>
+                        <td style="float: right;">44249254</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="title3">
+                <table width="300px"  cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td style="font-size: 24px;">Risk SNP</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="commonSnp" data-value="Yes">
+                        <td width="150px">Yes</td>
+                        <td style="float: right;">121663</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="commonSnp" data-value="No">
+                        <td  width="150px">No</td>
+                        <td style="float: right;">44249254</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="title4">
+                <table width="300px"  cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td style=" font-size: 24px;padding: 5px;">Variation Type</td>
+                    </tr>
+                    <tr  class="filter-option" data-filter="variationType" data-value="Coding region variation">
+                        <td width="230px">Coding region variation</td>
+                        <td style="float: right;">1039637</td>
+                    </tr>
+                    <tr class="filter-option" data-filter="variationType" data-value="Non-coding region variation">
+                        <td>Non-coding variation</td>
+                        <td style="float: right;">43331055</td>
+                    </tr>
+                </table>
+            </div>
+            </div>
+            <div class="con2">
+                <div class="sou"><img src="./14.png" alt=""><span>Search：</span>
+                <input type="search" placeholder="Search" ></div>            
+            <div class="bg">
+            <div class="pagination-info" id="pageInfo">
+                第 <strong>1</strong> 页 / 共 <strong>1</strong> 页，总共 <strong>15</strong> 条记录
+            </div>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 100px">rsID</th>
+            <th style="width: 100px">position</th>
+            <th style="width: 60px">Allele</th>
+            <th style="width: 80px">Score</th>
+            <th style="width: 110px">Common_SNP</th>
+            <th style="width: 110px">Risk_SNP</th>
+            <th style="width: 110px">Variation_type</th>
+            <th style="width: 110px">Disease</th>
+        </tr>
+    </thead>
+</table>
+<table id="tableId">
+    <tbody  id="tableBody">
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td style="width: 100px"><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs10489810">rs10489810</a></td>
+            <td style="width: 100px">95329435</td>
+            <td style="width: 60px;">A&gt;T</td>
+            <td style="width: 80px;" class="score-cell score-8" >8</td>
+            <td style="width: 110px">Yes</td>
+            <td style="width: 110px">Yes</td>
+            <td style="width: 110px">Non-coding varia</td>
+            <td style="width: 120px">Years of education,College completion,Kidney renal papillary cell carcinoma,Adenocarcinoma of lung,Squamous cell carcinoma of lung,Adenocarcinoma of prostate</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2228099">rs2228099</a></td>
+            <td>150808889</td>
+            <td>C&gt;G</td>
+            <td  class="score-cell score-8">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Coding region variation">Coding region variation</td>
+            <td>Bladder urothelial carcinoma,cervical cancer,Colon adenocarcinoma,Esophageal carcinoma,Gene expression of HORMAD1 in normal prepouch ileum,Obesity with early age of onset (age &gt;2),Squamous cell carcinoma of the head and neck,Kidney renal clear cell carcinoma,Glioma,Adenocarcinoma of lung,Squamous cell carcinoma of lung,Serous cystadenocarcinoma ovary,Rectum adenocarcinoma,Sarcoma,Gastric Adenocarcinoma,Testicular Germ Cell Tumor,Thyroid carcinoma,Thymoma</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs1679971">rs1679971</a></td>
+            <td>53589801</td>
+            <td>A&gt;G</td>
+            <td  class="score-cell score-8">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td title="Height">Height</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2274976">rs2274976</a></td>
+            <td>11850927</td>
+            <td>C&gt;T</td>
+            <td  class="score-cell score-8">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Coding region variation">Coding region variation</td>
+            <td>Ischemic stroke,Diabetic retinopathy in Type 2 diabetes mellitus,Natriuretic peptide levels</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs3767248">rs3767248</a></td>
+            <td>21276854</td>
+            <td>A&gt;G</td>
+            <td  class="score-cell score-8">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td >Non-coding variation</td>
+            <td>Diabetic retinopathy in Type 2 diabetes mellitus,Hypertension (early onset hypertension),Coronary heart disease</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2230659">rs2230659</a></td>
+            <td>46078884</td>
+            <td>C&gt;T</td>
+            <td  class="score-cell score-8">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Coding region variation</td>
+            <td>breast cancer,Colon adenocarcinoma,Aortic valve calcium,Gene expression of IPP (probeID ILMN_1789106) in temporal cortex in Alzheimer's disease cases and controls,Gene expression of IPP (probeID ILMN_1789106) in cerebellum in Alzheimer's disease cases and controls,Years of education,Kidney renal clear cell carcinoma,Glioma,Serous cystadenocarcinoma ovary,Adenocarcinoma of prostate,Thyroid carcinoma</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs9330298">rs9330298</a></td>
+            <td>153590254</td>
+            <td>C&gt;A</td>
+            <td  class="score-cell score-8">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>Gene expression of S100A13 in normal prepouch ileum</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs3753793">rs3753793</a></td>
+            <td>86045888</td>
+            <td>A&gt;C</td>
+            <td  class="score-cell score-8">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>Graves Disease,Malignant neoplasm of prostate,Prostate carcinoma,Thyroid associated opthalmopathies,Salmonella-induced pyroptosis</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs9728153">rs9728153</a></td>
+            <td>85308524</td>
+            <td>T&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>Serum metabolite (mass spec peak: 568.8 m/z),College completion</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs1778904">rs1778904</a></td>
+            <td>44705388</td>
+            <td>C&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>College completion,Years of education,Educational_attainment(years_of_education),Glioma,Adenocarcinoma of prostate,Gastric Adenocarcinoma,Thyroid carcinoma</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs11581062">rs11581062</a></td>
+            <td>101407519</td>
+            <td>A&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>Multiple Sclerosis,Multiple_sclerosis,Multiple sclerosis</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2365715">rs2365715</a></td>
+            <td>156615114</td>
+            <td>A&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td title="Blood_protein_levels">Blood_protein_levels</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs11121557">rs11121557</a></td>
+            <td>10448260</td>
+            <td>T&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td >Bladder urothelial carcinoma,breast cancer,Years of education,Advanced age-related macular degeneration (choroidal neovascularization) vs. no AMD,Advanced age-related macular degeneration,Advanced age-related macular degeneration (geographic atrophy),Salmonella-induced pyroptosis,Squamous cell carcinoma of the head and neck,Liver hepatocellular carcinoma,Serous cystadenocarcinoma ovary,Thyroid carcinoma</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs568419">rs568419</a></td>
+            <td>38242629</td>
+            <td>T&gt;C</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>Bladder urothelial carcinoma,Years of education,Adenocarcinoma of prostate,Testicular Germ Cell Tumor</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs12738235">rs12738235</a></td>
+            <td>3786245</td>
+            <td>G&gt;A</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Coding region variation">Coding region variation</td>
+            <td >Hypertension (early onset hypertension),Gene expression change of KIAA0562 (ENSG00000116198) in dendritic cells after treatment with Mycobacterium tuberculosis,Gene
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs11121557">rs11121557</a></td>
+            <td>10448260</td>
+            <td>T&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td >Bladder urothelial carcinoma,breast cancer,Years of education,Advanced age-related macular degeneration (choroidal neovascularization) vs. no AMD,Advanced age-related macular degeneration,Advanced age-related macular degeneration (geographic atrophy),Salmonella-induced pyroptosis,Squamous cell carcinoma of the head and neck,Liver hepatocellular carcinoma,Serous cystadenocarcinoma ovary,Thyroid carcinoma</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2365715">rs2365715</a></td>
+            <td>156615114</td>
+            <td>A&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td title="Blood_protein_levels">Blood_protein_levels</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs11581062">rs11581062</a></td>
+            <td>101407519</td>
+            <td>A&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td >Multiple Sclerosis,Multiple_sclerosis,Multiple sclerosis</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs1778904">rs1778904</a></td>
+            <td>44705388</td>
+            <td>C&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>College completion,Years of education,Educational_attainment(years_of_education),Glioma,Adenocarcinoma of prostate,Gastric Adenocarcinoma,Thyroid carcinoma</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs9728153">rs9728153</a></td>
+            <td>85308524</td>
+            <td>T&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>Serum metabolite (mass spec peak: 568.8 m/z),College completion</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs3753793">rs3753793</a></td>
+            <td>86045888</td>
+            <td>A&gt;C</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td >Graves Disease,Malignant neoplasm of prostate,Prostate carcinoma,Thyroid associated opthalmopathies,Salmonella-induced pyroptosis</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs9330298">rs9330298</a></td>
+            <td>153590254</td>
+            <td>C&gt;A</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td >Gene expression of S100A13 in normal prepouch ileum</td>
+        </tr>
+        <tr  data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2230659">rs2230659</a></td>
+            <td>46078884</td>
+            <td>C&gt;T</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Coding region variation">Coding region variation</td>
+            <td>breast cancer,Colon adenocarcinoma,Aortic valve calcium,Gene expression of IPP (probeID ILMN_1789106) in temporal cortex in Alzheimer's disease cases and controls,Gene expression of IPP (probeID ILMN_1789106) in cerebellum in Alzheimer's disease cases and controls,Years of education,Kidney renal clear cell carcinoma,Glioma,Serous cystadenocarcinoma ovary,Adenocarcinoma of prostate,Thyroid carcinoma</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs3767248">rs3767248</a></td>
+            <td>21276854</td>
+            <td>A&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td >Diabetic retinopathy in Type 2 diabetes mellitus,Hypertension (early onset hypertension),Coronary heart disease</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2274976">rs2274976</a></td>
+            <td>11850927</td>
+            <td>C&gt;T</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Coding region variation">Coding region variation</td>
+            <td>Ischemic stroke,Diabetic retinopathy in Type 2 diabetes mellitus,Natriuretic peptide levels</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs1679971">rs1679971</a></td>
+            <td>53589801</td>
+            <td>A&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td title="Height">Height</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2228099">rs2228099</a></td>
+            <td>150808889</td>
+            <td>C&gt;G</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Coding region variation">Coding region variation</td>
+            <td>Bladder urothelial carcinoma,cervical cancer,Colon adenocarcinoma,Esophageal carcinoma,Gene expression of HORMAD1 in normal prepouch ileum,Obesity with early age of onset (age &gt;2),Squamous cell carcinoma of the head and neck,Kidney renal clear cell carcinoma,Glioma,Adenocarcinoma of lung,Squamous cell carcinoma of lung,Serous cystadenocarcinoma ovary,Rectum adenocarcinoma,Sarcoma,Gastric Adenocarcinoma,Testicular Germ Cell Tumor,Thyroid carcinoma,Thymoma</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs10489810">rs10489810</a></td>
+            <td>95329435</td>
+            <td>A&gt;T</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>Years of education,College completion,Kidney renal papillary cell carcinoma,Adenocarcinoma of lung,Squamous cell carcinoma of lung,Adenocarcinoma of prostate</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs7555099">rs7555099</a></td>
+            <td>54561916</td>
+            <td>C&gt;T</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td title="Years of education">Years of education</td>
+        </tr>
+        <tr data-score="8" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2809917">rs2809917</a></td>
+            <td>52498370</td>
+            <td>C&gt;T</td>
+            <td class="sorting_1">8</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Coding region variation">Coding region variation</td>
+            <td >breast cancer,Diabetic retinopathy in Type 2 diabetes mellitus,Thyroid carcinoma</td>
+        </tr>
+         <tr  data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs3753584">rs3753584</a></td>
+            <td>11864586</td>
+            <td>T&gt;C</td>
+            <td>7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Non-coding variation</td>
+            <td >breast cancer,Colon adenocarcinoma,Diabetic retinopathy in Type 2 diabetes mellitus,Midregional_pro_atrial_natriuretic_peptide_levels,Diastolic_blood_pressure_x_alcohol_consumption(light_vs_heavy)_interaction(2df_test),Mean_arterial_pressure_x_alcohol_consumption(light_vs_heavy)_interaction(2df_test),Systolic_blood_pressure_x_alcohol_consumption(light_vs_heavy)_interaction(2df_test),Medication_use(calcium_channel_blockers),Squamous cell carcinoma of the head and neck,Adenocarcinoma of lung,Squamous cell carcinoma of lung,Adenocarcinoma of prostate,Gastric Adenocarcinoma,Thyroid carcinoma</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation" >
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs10157110">rs10157110</a></td>
+            <td>15343094</td>
+            <td>T&gt;G</td>
+            <td>7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Non-coding variation</td>
+            <td>College completion,Years of education</td>
+        </tr>
+        <tr  data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs732286">rs732286</a></td>
+            <td>16344360</td>
+            <td>A&gt;G</td>
+            <td>7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Coding region variation</td>
+            <td >breast cancer,Colon adenocarcinoma,Advanced age-related macular degeneration (choroidal neovascularization) vs. no AMD,Gene expression of CLCNKA (probeID ILMN_2364072) in temporal cortex in Alzheimer's disease cases and controls,Gene expression of CLCNKA (probeID ILMN_2364072) in cerebellum in Alzheimer's disease cases and controls,Squamous cell carcinoma of the head and neck,Adenocarcinoma of prostate,Testicular Germ Cell Tumor,Thyroid carcinoma</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2977250">rs2977250</a></td>
+            <td>17516218</td>
+            <td>G&gt;T</td>
+            <td >7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Non-coding variation</td>
+            <td>Aortic valve calcium,Testicular Germ Cell Tumor</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="">rs7413861</a></td>
+            <td>43938801</td>
+            <td>A&gt;C</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td >Non-coding variation</td>
+            <td>Years of education</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs1938300">rs1938300</a></td>
+            <td>45672783</td>
+            <td>T&gt;C</td>
+            <td >7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td >Non-coding variation</td>
+            <td>Cocaine dependence,Kidney renal clear cell carcinoma,Adenocarcinoma of prostate,Thyroid carcinoma</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="">rs2272931</a></td>
+            <td>54355840</td>
+            <td>C&gt;T</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td >Non-coding variation</td>
+            <td>breast cancer,Tetrology of fallot,Acute lung injury following major trauma</td>
+        </tr>
+        <tr  data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs12129611">rs12129611</a></td>
+            <td>56797910</td>
+            <td>T&gt;A</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td >Non-coding variation</td>
+            <td >Advanced age-related macular degeneration (geographic atrophy)</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs11582427">rs11582427</a></td>
+            <td>59850368</td>
+            <td>G&gt;T</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Non-coding variation</td>
+            <td>cervical cancer,Parkinson's disease</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs12038000">rs12038000</a></td>
+            <td>112057839</td>
+            <td>A&gt;G</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>Birth weight,Infant head circumference,Adenocarcinoma of lung,Squamous cell carcinoma of lung</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2306940">rs2306940</a></td>
+            <td>113241052</td>
+            <td>T&gt;C</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Coding region variation">Coding region variation</td>
+            <td>Bladder urothelial carcinoma,breast cancer,Colon adenocarcinoma,Glioblastoma,College completion,Aortic valve calcium,Gene expression of ST7L (probeID ILMN_1659926) in temporal cortex in Alzheimer's disease cases and controls,Gene expression of ST7L (probeID ILMN_1659926) in cerebellum in Alzheimer's disease cases and controls,Squamous cell carcinoma of the head and neck,Kidney renal clear cell carcinoma,Kidney renal papillary cell carcinoma,Glioma,Liver hepatocellular carcinoma,Adenocarcinoma of lung,Squamous cell carcinoma of lung,Pancreatic adenocarcinoma,Pheochromocytoma and Paraganglioma,Adenocarcinoma of prostate,Gastric Adenocarcinoma,Thyroid carcinoma</td>
+         </tr>
+         <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs77584890">rs77584890</a></td>
+            <td>161068119</td>
+            <td>C&gt;T</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>\</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs12126332">rs12126332</a></td>
+            <td>162600914</td>
+            <td>G&gt;A</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td title="Birth weight,Infant head circumference">Birth weight,Infant head circumference</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs78037977">rs78037977</a></td>
+            <td>172715702</td>
+            <td>A&gt;G</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td title="Non-coding variation">Non-coding variation</td>
+            <td>Vitiligo,Itch_intensity_from_mosquito_bite,Asthma(childhood_onset),Asthma_onset(childhood_vs_adult),Mosquito_bite_size,Allergic_sensitization</td>
+        </tr>
+        <tr data-score="7" data-commonSnp="Yes" data-riskSnp="Yes" data-variationType="Non-coding region variation">
+            <td><a target="_blank" href="search/search_rsid_result.php?rs_sel_type=rsIDs&amp;rs=rs2275819">rs2275819</a></td>
+            <td>3689408</td>
+            <td>G&gt;A</td>
+            <td class="sorting_1">7</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Non-coding variation</td>
+            <td>Primary rhegmatogenous retinal detachment,Adiponectin levels,Thyroid carcinoma</td>
+        </tr>
+    </tbody>
+</table>
+<div class="pagination-container">
+            
+            
+            <div class="pagination-controls">
+                <select class="page-select" id="pageSizeSelect">
+                    <option value="5">5 条/页</option>
+                    <option value="10" selected>10 条/页</option>
+                    <option value="15">15 条/页</option>
+                    <option value="20">20 条/页</option>
+                </select>
+                
+                <div class="pagination-buttons">
+                    <button class="pagination-button" id="firstPage" disabled>首页</button>
+                    <button class="pagination-button" id="prevPage" disabled>上一页</button>
+                </div>
+                
+                <div class="pagination-pages" id="pageNumbers">
+                    <span class="page-number active">1</span>
+                </div>
+                
+                <div class="pagination-buttons">
+                    <button class="pagination-button" id="nextPage">下一页</button>
+                    <button class="pagination-button" id="lastPage">末页</button>
+                </div>
+                
+                <div>
+                    <input type="number" min="1" class="pagination-input" id="pageInput" value="1">
+                    <button class="pagination-jump" id="jumpButton">跳转</button>
+                </div>
+            </div>
+        </div>
+            </div>
+            </div>
+            
+          </div>
+    </section>
+    <footer>
+        <div class="cen">
+        <div class="c1"> 
+            <a href="shouye.html">Home</a><br>
+            <a href="">Browse</a><br>
+            <a href="">Search</a>
+        </div>    
+        <div class="c2">
+            <a href="">Download</a><br>
+            <a href="">Statistics</a><br>
+            <a href="">Genome-Browser</a>
+        </div>    
+        <div class="c3">
+            <a href="">Contact</a><br>
+            <a href="">help</a>
+        </div>    
+        <div class="c4">
+            <a href="">黑ICP备16009434号-1</a><br>
+            <b>Copyright © HMU</b><br>
+            <a href="" class="a1">Li C Lab</a>
+        </div>    
+        <div class="c5"><a href="./首页-browse.html">Back to top</a></div>
+        </div>
+    </footer>
+    <script>
+        $('.biao li:nth-child(1)').click(function(){
+            $('#ta1').removeClass('display')
+            $('#ta2').addClass('display')
+            $('.box3 .con1').css('height','270px')
+            $('.biao li').removeClass('active');
+                $(this).addClass('active');
+        })
+         $('.biao li:nth-child(2)').click(function(){
+            $('#ta2').removeClass('display')
+             $('#ta1').addClass('display')
+            $('.box3 .con1').css('height','182px')
+             $('.biao li').removeClass('active');
+                $(this).addClass('active');
+        })
+    </script>
+     <script>
+        $('.menu li:nth-child(4)').click(function(){
+            $('.menu ul').toggleClass('active')
+        })
+        
+    </script>
+</body>
+</html>

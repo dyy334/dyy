@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./statistics.css">
+    <script src="./echarts.js"></script>
+    <script src="./jquery.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><i>VARA</i>db</div>
+                <div class="menue">
+                <ul class="menu">
+                    <li><a href="./shouye.html">Home</a></li>
+                    <li><a href="./首页-browse.html">Browse</a></li>
+                    <li><a href="./search.html">Search</a></li>
+                    <li><a href="#">Analysis <span class="sp"></span></a>
+                    <ul>
+                       <li><a href="./analysis1.html">Novel variant annotation</a></li>
+                        <li><a href="./analysis2.html">Pathway downstream analysis</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="./Genome-Brower.html">Genome-Browser</a></li>
+                    <li class="active"><a href="./statistics.html">Statistics</a></li>
+                    <li><a href="#">Download</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./help.html">Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="po"></div>
+        <div class="box1">
+            <span><strong>Statistics charts</strong></span>
+            <div>
+                <img class="i1 active" src="./19.png" alt="">
+                <img class="i2" src="./20.png" alt="">
+            </div>
+        </div>
+        <div class="content1">
+            <div id="main2" style="height:350px;width:550px;float:left;padding-left: 25px;"></div>
+             <div id="main1" style="height:350px;width:550px;float: right;padding-right: 25px;"></div>
+             <div id="main3" style="height:350px;width:550px;float:left;padding-left: 25px;"></div>
+             <div id="main4" style="height:350px;width:550px;float: right;padding-right: 25px;"></div>
+             <div id="main5" style="height:350px;width:550px;float:left;padding-left: 25px;"></div>
+             <div id="main6" style="height:350px;width:550px;float: right;padding-right: 25px;"></div>
+        </div>
+        <div class="box2">
+            <span><strong>Variation related information</strong></span>
+            <div>
+                <img class="i1 active" src="./19.png" alt="">
+                <img class="i2" src="./20.png" alt="">
+            </div>
+        </div>
+        <div class="content2">
+            <table style="margin-bottom: 50px;">
+                <tr>
+                    <td>Number of variations:</td>
+                    <td>577,283,813</td>
+                    <td>Number of common SNPs:</td>
+                    <td>79,482,384</td>
+                </tr>
+                <tr>
+                    <td>Number of risk SNPs:</td>
+                    <td>1,515,001</td>
+                    <td>Number of Risk SNP relationship pairs:</td>
+                    <td>2,853,083</td>
+                </tr>
+                <tr>
+                    <td>Number of clinical variant-drug pairs:	 </td>
+                    <td>3,652 pairs (2,351 variants, 921 genes, 710 chemicals)	</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+            <table style="margin-bottom: 50px;">
+                <tr>
+                    <td>LD SNPs (AFR population):</td>
+                    <td>4,477,132</td>
+                    <td>LD SNPs (AMR population):</td>
+                    <td>4,548,152</td>
+                </tr>
+                <tr>
+                    <td>LD SNPs (EAS population):</td>
+                    <td>3,693,208</td>
+                    <td>LD SNPs (EUR population):</td>
+                    <td>4,011,947</td>
+                </tr>
+                <tr>
+                    <td>LD SNPs (SAS population):</td>
+                    <td>3,838,175</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+            <table style="margin-bottom: 50px;">
+                <tr>
+                    <td style="width:300px">eQTLs number (GTEx v7):</td>
+                    <td style="width:900px">48 tissues, 3,052,986 SNPs, 18,126 genes, 16,489,663 pairs	</td>
+                </tr>
+                <tr>
+                    <td>eQTLs number (PancanQTL):</td>
+                    <td>33 cancer types, 1,370,558 SNPs, 17,353 genes, 5,596,894 pairs</td>
+                </tr>
+                <tr>
+                    <td>eQTLs number (HaploReg v4.1):</td>
+                    <td>12 studies, 914,358 SNPs, 20,331 genes, 4,613,715 pairs	</td>
+                </tr>
+            </table>
+            <table style="margin-bottom: 50px;">
+                <tr>
+                    <td style="width:300px">Motif changes:</td>
+                    <td style="width:900px">655,387,982 results, 11,927,922 variants , 766 TFs	</td>
+                </tr>
+                <tr>
+                    <td>Somatic mutations:</td>
+                    <td>1) 388,861 from TCGA;  2) 7,999,912 from ICGC	</td>
+                </tr>
+            </table>
+        </div>
+        <div class="box3">
+           <span><strong>Regulatory annotation</strong></span>
+            <div>
+                <img class="i1 active" src="./19.png" alt="">
+                <img class="i2" src="./20.png" alt="">
+            </div>
+        </div>
+        <div class="content3">
+          <table style="margin-bottom: 50px;">
+            <tr>
+              <td style="width:300px">Validated enhancers:</td>
+              <td style="width:900px">1) 425 from ENdb;    2) 991 from VISTA Enhancer Browser	</td>
+            </tr>
+            <tr>
+              <td>Disease enhancers:</td>
+              <td>1) 477 from EnDisease;    2) 1,058 from DiseaseEnhancer	</td>
+            </tr>
+            <tr>
+              <td>Active enhancers:</td>
+              <td>1) 131,443 from HACER GRO-seq+PRO-seq;    2) 746,512 from FANTOM5		</td>
+            </tr>
+            <tr>
+              <td>Typical enhancers:</td>
+              <td>6,629,274 (from 542 H3K27Ac Chip-seq samples)	</td>
+            </tr>
+            <tr>
+              <td>Super enhancers:</td>
+              <td>331,146 (from 542 H3K27Ac Chip-seq samples)	</td>
+            </tr>
+          </table>
+          <table style="margin-bottom: 50px;">
+            <tr>
+              <td>FANTOM5 enhancer-gene pairs:</td>
+              <td>746,512 pairs, 3 gene strategies(overlapping gene; closest gene; proximal gene)		</td>
+            </tr>
+            <tr>
+              <td style="width:300px">Lasso predicted enhancer-gene pairs:</td>
+              <td style="width:900px"> 1) 3,049,673 from ENCODE Roadmap;   2) 2,084,640 from FANTOM5	</td>
+            </tr>
+          </table>
+          <table style="margin-bottom: 50px;">
+            <tr>
+              <td style="width:300px">Promoters:</td>
+              <td style="width:300px" colspan="2">1) 62,233 -2kb/1kb of TSS from GENCODE gene;  2) 6,141,059 promoter relevant state fromChromHMM core 15 states</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>ChromHMM core 15 states:</td>
+              <td colspan="2">55,594,354 records (5 marks: H3K4me3, H3K4me1, H3K36me3, H3K27me3, H3K9me3)		</td>
+              <td></td>
+             
+            </tr>
+            <tr>
+              <td>Histone modification:</td>
+              <td colspan="2">686 samples (H3K36me3, H3K4me1, H3K4me3, H3K79me2, H4K20me1 and H3K9ac)		</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td style="width:300px">TFs indentified by ChIP-seq</td>
+              <td style="width:300px">761</td>
+              <td style="width:300px">TF samples:</td>
+              <td style="width:300px">7,734</td>
+            </tr>
+            <tr>
+              <td>TFs sources:</td>
+              <td>Cistrome, ChIP-Atlas, ENCODE, GTRD, ReMap	</td>
+              <td></td>
+              <td></td>
+            </tr>
+          </table>
+        </div>
+        <div class="box4">
+          <span><strong>Chromatin accessibility</strong></span>
+            <div>
+                <img class="i1 active" src="./19.png" alt="">
+                <img class="i2" src="./20.png" alt="">
+            </div>
+        </div>
+        <div class="content4">
+          <table style="margin-bottom: 50px;">
+            <tr>
+              <td style="width:300px">ATAC regions:</td>
+              <td style="width:900px">1) 1,051,532 from TCGA;   2) 3,181,274 from Cistrome	</td>
+            </tr>
+            <tr>
+              <td>DHSs number:</td>
+              <td>62,154,007 (243 biosamples)</td>
+            </tr>
+          </table>
+        </div>
+        <div class="box5">
+          <span><strong>Chromatin interaction</strong></span>
+            <div>
+                <img class="i1 active" src="./19.png" alt="">
+                <img class="i2" src="./20.png" alt="">
+            </div>
+        </div>
+        <div class="content5">
+          <table>
+            <tr>
+              <td>ChIA-PET records:</td>
+              <td colspan="2">1) 130,139 from 4DGenome;   2) 552,387 from ENCODE	</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td style="width:300px">IM-PET records:</td>
+              <td style="width:300px">1,844,553</td>
+              <td style="width:300px">Hi-C records:</td>
+              <td style="width:300px">1,114,278</td>
+            </tr>
+            <tr>
+              <td>3C records:</td>
+              <td>	144</td>
+              <td>4C records:</td>
+              <td>298</td>
+            </tr>
+            <tr>
+              <td>5C records:</td>
+              <td>6,019</td>
+              <td></td>
+              <td></td>
+            </tr>
+          </table>
+        </div>
+    </section>
+    <footer>
+        <div class="cen">
+        <div class="c1"> 
+            <a href="shouye.html">Home</a><br>
+            <a href="">Browse</a><br>
+            <a href="">Search</a>
+        </div>    
+        <div class="c2">
+            <a href="">Download</a><br>
+            <a href="">Statistics</a><br>
+            <a href="">Genome-Browser</a>
+        </div>    
+        <div class="c3">
+            <a href="">Contact</a><br>
+            <a href="">help</a>
+        </div>    
+        <div class="c4">
+            <a href="">黑ICP备16009434号-1</a><br>
+            <b>Copyright © HMU</b><br>
+            <a href="" class="a1">Li C Lab</a>
+        </div>    
+        <div class="c5"><a href="shouye.html">Back to top</a></div>
+        </div>
+    </footer>
+    <script type="text/javascript">
+         var myChart = echarts.init(document.getElementById('main1'));
+
+      // 指定图表的配置项和数据
+      var 
+option = {
+  title: {
+    left: 'center'
+  },
+  tooltip: {
+    trigger: 'item'
+  },
+  series: [
+    {
+      name: 'Access From',
+      type: 'pie',
+      radius: '50%',
+      data: [
+        { value: 0, name: 'other variation'},
+        { value: 1.799, name: 'coding region variation'},
+        { value: 98.201, name: 'Non-coding variation' },
+
+      ],
+      emphasis: {
+        itemStyle: {
+          shadowBlur: 10,
+          shadowOffsetX: 0,
+          shadowColor: 'rgba(0, 0, 0, 0.5)'
+        }
+      }
+    }
+  ]
+};
+      // 使用刚指定的配置项和数据显示图表。
+      myChart.setOption(option);
+    </script>
+
+    <script type="text/javascript">
+          var myChart2 = echarts.init(document.getElementById('main2'));
+
+      // 指定图表的配置项和数据
+      var option = {
+  legend: {},
+  tooltip: {},
+  dataset: {
+    dimensions: ['product', 'Non-coding variation', 'coding region variation'],
+    source: [
+      { product: 'score=0', "Non-coding variation": 73406402, 'coding region variation' :162039},
+      { product: 'score=1', "Non-coding variation": 139680082, 'coding region variation': 741640 },
+      { product: 'score=2',"Non-coding variation": 219828529, 'coding region variation': 2540333},
+      { product: 'score=3', "Non-coding variation": 101241818,'coding region variation': 3585075 },
+      { product: 'score=4',"Non-coding variation": 28098796, 'coding region variation': 2290692},
+      { product: 'score=5',"Non-coding variation": 4248724, 'coding region variation': 845595},
+      { product: 'score=6',"Non-coding variation": 362006, 'coding region variation': 212419},
+      { product: 'score=7',"Non-coding variation": 26583, 'coding region variation': 8255},
+      { product: 'score=8',"Non-coding variation": 2083, 'coding region variation': 504},
+      { product: 'score=9',"Non-coding variation": 43, 'coding region variation': 45},
+    ]
+  },
+  xAxis: { type: 'category' },
+  yAxis: {},
+  // Declare several bar series, each will be mapped
+  // to a column of dataset.source by default.
+  series: [{ type: 'bar' }, { type: 'bar' }, { type: 'bar' }]
+};
+ myChart2.setOption(option);
+    </script>
+
+   <script type="text/javascript">
+         var myChart = echarts.init(document.getElementById('main3'));
+
+      // 指定图表的配置项和数据
+      var 
+option = {
+  title: {
+    text: 'Genes distribution',
+    left: 'center'
+  },
+  tooltip: {
+    trigger: 'item'
+  },
+  legend: {
+    orient: 'vertical',
+    left: 'left'
+  },
+  series: [
+    {
+      name: 'Access From',
+      type: 'pie',
+      radius: '50%',
+      data: [
+        { value: 18126, name: 'GTExv7 eQTL' },
+        { value: 17353, name: 'PancanQTL cis-eQTL' },
+        { value: 20331, name: 'HalploReg v4.1 eQTL' },
+        { value: 13717, name: 'GWASDdb 2.0' },
+        { value: 21607, name: 'GWAS catalog' }
+      ],
+      emphasis: {
+        itemStyle: {
+          shadowBlur: 10,
+          shadowOffsetX: 0,
+          shadowColor: 'rgba(0, 0, 0, 0.5)'
+        }
+      }
+    }
+  ]
+};
+ myChart.setOption(option);
+    </script>
+    <script>
+        var myChart = echarts.init(document.getElementById('main4'));
+        var option = {
+  dataset: {
+    source: [
+      ['score', 'amount', 'product'],
+      [49, 58212, 'Matcha Latte'],
+      [332, 58212, 'Matcha Latte'],
+      [1, 78254, 'Milk Tea'],
+      [49, 41032, 'Cheese Cocoa'],
+      [37, 12755, 'Cheese Brownie'],
+      [9, 20145, 'Matcha Cocoa'],
+      [5, 79146, 'Tea'],
+      [93, 91852, 'Orange Juice'],
+      [4, 101852, 'Lemon Juice'],
+      [495, 20112, 'Walnut Brownie']
+    ]
+  },
+  grid: { containLabel: true },
+  xAxis: { name: 'amount' },
+  yAxis: { type: 'category' },
+  visualMap: {
+    orient: 'horizontal',
+    left: 'center',
+    min: 0,
+    max: 500,
+    text: ['High Score', 'Low Score'],
+    // Map the score column to color
+    dimension: 0,
+    inRange: {
+      color: ['#65B581', '#FFCE34', '#FD665F']
+    }
+  },
+  series: [
+    {
+      type: 'bar',
+      encode: {
+        // Map the "amount" column to X axis.
+        x: 'amount',
+        // Map the "product" column to Y axis
+        y: 'product'
+      }
+    }
+  ]
+};
+ myChart.setOption(option);
+    </script>
+    <script>
+        var myChart = echarts.init(document.getElementById('main5'));
+        var option = {
+  legend: {},
+  tooltip: {},
+  dataset: {
+    dimensions: ['product', 'Non-coding variation'],
+    source: [
+      { product: 'score=0', "Non-coding variation": 425, },
+      { product: 'score=1', "Non-coding variation":477, },
+      { product: 'score=2',"Non-coding variation": 911, },
+      { product: 'score=3', "Non-coding variation": 1058, },
+      { product: 'score=4',"Non-coding variation": 20304, },
+      { product: 'score=5',"Non-coding variation": 111139, },
+      { product: 'score=6',"Non-coding variation": 331146, },
+      { product: 'score=7',"Non-coding variation": 746512, },
+      { product: 'score=8',"Non-coding variation": 6629274, },
+    ]
+  },
+  xAxis: { type: 'category' },
+  yAxis: {},
+  // Declare several bar series, each will be mapped
+  // to a column of dataset.source by default.
+  series: [{ type: 'bar' }]
+};
+ myChart.setOption(option);
+    </script>
+
+    <script>
+        var myChart = echarts.init(document.getElementById('main6'));
+        option = {
+  xAxis: {
+    type: 'category',
+    data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  },
+  yAxis: {
+    type: 'value'
+  },
+  series: [
+    {
+      data: [5596894, 357998, 2356468, 314237, 141247, 24766, 17085],
+      type: 'line'
+    }
+  ]
+};
+ myChart.setOption(option);
+    </script>
+    <script>
+        $('section .box1 div').click(function(){
+            $('section .box1 .i1').toggleClass('active');
+            $('section .box1 .i2').toggleClass('active');
+            $('section .content1').toggleClass('a');
+        })
+        $('section .box2 div').click(function(){
+            $('section .box2 .i1').toggleClass('active');
+            $('section .box2 .i2').toggleClass('active');
+            $('section .content2').toggleClass('a');
+        })
+        $('section .box3 div').click(function(){
+            $('section .box3 .i1').toggleClass('active');
+            $('section .box3 .i2').toggleClass('active');
+            $('section .content3').toggleClass('a');
+        })
+        $('section .box4 div').click(function(){
+            $('section .box4 .i1').toggleClass('active');
+            $('section .box4 .i2').toggleClass('active');
+            $('section .content4').toggleClass('a');
+        })
+        $('section .box5 div').click(function(){
+            $('section .box5 .i1').toggleClass('active');
+            $('section .box5 .i2').toggleClass('active');
+            $('section .content5').toggleClass('a');
+        })
+
+    </script>
+     <script>
+        $('.menu li:nth-child(4)').click(function(){
+            $('.menu ul').toggleClass('active')
+        })
+        
+    </script>
+</body>
+</html>

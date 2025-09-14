@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./help.css">
+    <script src="./jquery.js"></script>
+</head>
+<body>
+     <header>
+        <div class="container">
+            <div class="logo"><i>VARA</i>db</div>
+                <div class="menue">
+                <ul class="menu">
+                    <li><a href="./shouye.html">Home</a></li>
+                    <li><a href="./首页-browse.html">Browse</a></li>
+                    <li><a href="./search.html">Search</a></li>
+                    <li><a href="#">Analysis <span class="sp"></span></a>
+                    <ul>
+                       <li><a href="./analysis1.html">Novel variant annotation</a></li>
+                        <li><a href="./analysis2.html">Pathway downstream analysis</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="./Genome-Brower.html">Genome-Browser</a></li>
+                    <li><a href="./statistics.html">Statistics</a></li>
+                    <li><a href="#">Download</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li  class="active"><a href="./help.html">Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <section>
+         <div class="po"></div>
+         <div style="width: 1500px; height:2000px;margin:0 auto;">
+             <div class="le">
+                <ul>
+                    <li><a href="#1">1.introduction</a></li>
+                    <li><a href="#2">2.content and construction</a></li>
+                    <li><a href="#3">3.how to use the VARAdb</a></li>
+                    <li><a href="#4">3.1.Search</a></li>
+                    <li><a href="#5">3.1.1.Search by rsID or Iocation</a></li>
+                    <li><a href="#6">3.1.2.Search by enhancer</a></li>
+                    <li><a href="#7">3.1.3.Search by TF</a></li>
+                    <li><a href="#8">3.1.4.Search by disease</a></li>
+                    <li><a href="#9">3.1.5.Search by gene</a></li>
+                    <li><a href="#10">3.2.Browse</a></li>
+                    <li><a href="#11">3.3.Analysis</a></li>
+                    <li><a href="#12">3.3.1.Novel variant annotation</a></li>
+                    <li><a href="#13">3.3.2.Pathway downstream analysis</a></li>
+                    <li><a href="#14">3.4.Genome-Browser</a></li>
+                    <li><a href="#15">3.5.Download</a></li>
+                    <li><a href="#15">4.Development environment</a></li>
+                    <li><a href="#16">5.Process of updating the database</a></li>
+                </ul>
+             </div>
+             <div class="ri">
+                <div class="box box1" id="1" style="border: #6a737d 2px solid;">
+                    <h2>1.Introduction</h2>
+                <div class="box box1-2">
+                    <p><b>VARAdb</b> is a variation annotation database for human containing <b>577,283,813</b> variations. Coding 
+                        region variations account for ~1.79% of <b>577,283,813</b> variations. Among all variations, <b>10,386,595</b>
+                         are coding region variations and <b>566,895,064</b> are non-coding variations and <b>2,154</b> are other
+                          variations. Among<b> 577,283,813 </b>variations, <b>10,386,595 </b>are coding region variations, <b>566,895,064</b> 
+                          are non-coding variations. VARAdb provides annotations for the cataloged and novel variations,
+                           scores variations based on annotations and performs pathway downstream analysis. The
+                            annotations consist of 5 sections including <b> 'Variation information', 'Regulatory information'
+                                , 'Related genes', 'Chromatin accessibility' and 'Chromatin interaction'</b>. In details, the
+                             <b>'Variation information'</b> section contained risk SNPs, LD SNPs, eQTLs, clinical variant-drug pairs,
+                              sequence conservation, motif changes and somatic mutations. In <b>'Regulatory information'</b>
+                               section, VARAdb displays different types of enhancers, promoters, TFs identified by ChIP-seq,
+                                ChromHMM core 15 states and histone modifications. The <b>'Related genes'</b> exhibits variation and 
+                                variation 3 strategies genes (overlap genes; proximal genes; the closest gene) and enhancer
+                                 target genes predicted by Lasso method. Accessible chromatin information including ATAC-seq and
+                                  Dnase-seq is shown in <b>'Chromatin accessibility'</b> section. In addition, <b>'Chromatin interaction'</b>
+                                   section displays Hi-C, ChIA-PET, IM-PET, 3C, 4C and 5C experiment data. VARAdb helps users to
+                                    select the potential functional variations and develop mechanistic hypotheses of the impact of
+                                     variations on clinical phenotypes and complex diseases.</p>
+                </div>
+                <img class="red dotted" src="http://www.licpathway.net/VARAdb/public/img/help/help_picture1.png" alt="">
+                </div>
+                <div class="box box2" id="2" style="border: #6a737d 2px solid;">
+                    <h2>2. Content and construction</h2>
+                    <div class="box box2-2">
+                       <p>
+                            VARAdb collected a total of <b>577,283,813 variations</b> not only from dbSNP but also multiple other resources. 
+                            Notably, <b>577,098,938 SNVs</b> were collected from dbSNP v151 and <b>79,482,384 common SNPs</b> were collected from the
+                             1000 Genomes Project. Each common SNP from the 1000 Genomes project has at least one 1000 Genomes population
+                              with a minor allele of frequency >= 1%. Millions of LD SNPs of five super-populations (4,477,132 from African;
+                               4,548,152 from Ad Mixed American; 3,693,208 from East Asian; 4,011,947 from European; and 3,838,175 from South
+                                Asian) were calculated using phased genotype information accompanying the 1000 Genomes Project phase 3. In addition,
+                                 we integrated <b>1,515,001 risk SNPs</b> from the GWAS Catalog, GWASdbv2.0, GAD, Johnson and O'Donnell, and GRASP v2.0.
+                                  We also obtained <b>3,998,301 eQTLs</b> from GTEx v7, PancanQTL, and HaploReg v4.1. And VARAdb provided five annotation
+                                   sections including 'Variation information', 'Regulatory information', 'Related genes', 'Chromatin accessibility' and 'Chromatin interaction'.
+                       </p>
+                       <p>
+                       
+                       Users can <b>search variations through 5 paths:</b>  <b style="color:blue"> search by rsID or location, search by enhancer,search by TF, search by disease 
+                           or trait or phenotype, search by gene </b> as well. In addition, the 'Browse' page has two modules including 'Browse all variations'
+                        and 'Browse risk SNPs'. Each module contains an interactive and alphanumerically sort table. When browsing all variations, users
+                         can use 'Score', 'Common SNP', 'LD SNP' and 'Variation type' to filter variations of one chromosome. When browsing risk SNPs, users
+                          can use 'Source', 'Score', 'Disease/trait/phenotype' to search and filter risk SNPs of interest. Moreover, VARAdb includes <b>analytical tools
+                           </b> and <b>genome browser</b> to discover potential biological effects of variations.
+                       </p>
+                    </div>
+                    <img class="red dotted" src="	http://www.licpathway.net/VARAdb/public/img/help/new_Figure1_0905.png" alt="" >
+                </div>
+                <div class="box box3" id="3" style="border: #6a737d 2px solid;">
+                    <h2>3. How to use the VARAdb?</h2>
+                    <div class="box box3-2 dotted" id="4">
+                        <h3>3.1. Search</h3>
+                        <p>Users can search variations through five paths including 'Search by rsID or location', 'Search by 
+                            enhancer', 'Search by TF', 'Search by disease/trait/phenotype' and 'Search by gene'.</p>
+                    <img  class="dotted" src="http://www.licpathway.net/VARAdb/public/img/help/search5.png" alt="">
+                    <div class="box box3-2-1" id="5">
+                        <h3><b>3.1.1.Search by rsID or location</b></h3>
+                        <p>Users can query variations by<b style="color:blue"> inputting rsIDs or one genomic location of interest.</b> The search results will be displayed on the next page.</p>
+                        <img class="dotted red" src="	http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID.png" alt="">
+                        <img class="dotted red" src="	http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID.png" alt="">
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID_summary2.png" alt="">
+                        <p>When users click on one 'rsID' of the summary table to view details of a variation, they will get comprehensive information of 5 sections including 'Regulatory information', 'Variation information', 'Related genes', 'Chromatin accessibility' and 'Chromatin interaction'.</p>
+                        <p style="color:green">Here, we display information of rs7164132, which is scored with 9 in VARAdb. The 'Variation overview' exhibits the summary information of the variation.</p>
+                        <img class="dotted red" src="	http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID_rs7164132_1.png" alt="">
+                        <p>To see<b> regulatory information</b> of the variation, users can focus on 'Regulatory information' section including<b style="color:blue"> enhancers, promoters, ChromHMM states, TFs ChIP-seq and histone modifications.</b></p>
+                        <img  class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID_rs7164132_2.png" alt="">
+                        <p>Users can use the<b> 'Variation information'</b> section to access<b style="color:blue"> risk SNPs, LD SNPs, eQTLs, TF motif changes, clinical variant-drug-gene pairs, somatic mutations and conservation of the variation.</b></p>
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID_rs7164132_3.png" alt="">
+                        <p>The <b>'Related genes'</b> section provides <b style="color:blue">variation and enhancer proximal genes and enhancer target genes predicted by Lasso method.</b> VARAdb also provide visualization of some genes according to their genomic location.</p>
+                        <img class="dotted red" src="	http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID_rs7164132_4.png" alt="">
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID_rs7164132_5_1.png" alt="">
+                        <p><b style="color:green">The enhancer regulation with the variation rs7164132 can be viewed.</b></p>
+                        <img class="dotted red" src="	http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID_rs7164132_5_3.png" alt="">
+                        <p>To get accessibility information of the variation, users can use<b> 'Chromatin accessibility'</b> section.</p>
+                        <img class="dotted red" src="	http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID_rs7164132_6.png" alt="">
+                        <p>In addition, users can get chromatin interaction information of the variation by<b> 'Chromatin interaction' </b>section, which includes <b style="color:blue">Hi-C, ChIA-PET, IM-PET, 3C, 4C and 5C experiment data.</b></p>
+                        <img class="dotted red" src="	http://www.licpathway.net/VARAdb/public/img/help/search_by_rsID_rs7164132_7.png" alt="">
+                    </div>
+                    <div class="box box3-2-2" id="6">
+                        <h3><b>3.1.2. Search by enhancer</b></h3>
+                        <p>Users can query by <b style="color:blue">inputting a genomic location of an enhancer and selecting one of the enhancer data sources.</b> The search result will be displayed on the next page.</p>
+                        <img clss="dotted red" src="	http://www.licpathway.net/VARAdb/public/img/help/search_by_enhancer.png" alt="">
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_enhancer_2.png" alt="">
+                        <p>When users click on 'Enhancer_id', VARAdb will display variations that are set in the selected enhancer.</p>
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_enhancer_2.png" alt="">
+                    </div>
+                    <div class="box box3-2-3" id="7">
+                        <h3><b>3.1.3. Search by TF</b></h3>
+                        <p>Users can query by <b style="color:blue">inputting a TF.</b> The search results will be displayed on the next page.</p>
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_TF.png" alt="">
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_TF_2.png" alt="">
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_TF_3.png" alt="">
+                    </div>
+                    <div class="box box3-2-4" id="8">
+                        <h3><b>3.1.4. Search by disease</b></h3>
+                        <p>Users can query by <b style="color:blue">inputting a disease/trait/phenotype name and select one of the data sources.</b> The search result will be displayed on the next page.</p>
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_disease.png" alt="">
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_disease_2.png" alt="">
+                    </div>
+                    <div class="box box3-2-5" id="9">
+                        <h3><b>3.1.5. Search by gene</b></h3>
+                        <p>When users<b style="color:blue"> input a gene</b>, VARAdb will identify variations associated with the gene. Note that the gene is one of the eQTL genes,gwas reported genes or the closest gene of variation.</p>
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_gene.png" alt="">
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/search_by_gene_2.png" alt="">
+                    </div>
+                    </div>
+                    <div class="box box3-3 dotted" id="10">
+                        <h3>3.2. Browse</h3>
+                        <p>In order to make users browse all variations more conveniently and quickly, we have designed two modules including
+                             <b>'Browse all variations' and 'Browse risk SNPs'.</b> The 'Browse' page owns an interactive and alpha numerically sort table,
+                              from which users can use different conditions to filter variations and risk SNPs. When browsing all variations, users
+                               select at least one chromosome to browse variations and use<b> 'Score', 'Common SNP', 'Risk SNP' and 'Variation type'.</b> 
+                               In addition, risk SNPs showed close relationships with different diseases or traits or phenotypes. When browsing risk SNPs,
+                                users can filter risk SNPs using <b>'Source', 'Score', 'Disease/trait/phenotype'</b> to search and filter risk SNPs with different 
+                                scores in VARAdb. For each risk SNP, its score ranges from 6 to 9 and was calculated based on its annotation categories as
+                                 previously described above. The 'Show entries' drop-down menu is provided to change the number of records per page. In addition,
+                                  users can view the details of risk SNP by clicking on 'rsID'.</p>
+                        <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/browse.png" alt="">
+                    </div>
+                    <div class="box box3-4 dotted"id=11>
+                        <h3>3.3. Analysis</h3>
+                        <div class="box box3-4-1" id="12">
+                            <h3><b>3.3.1. Novel variant annotation</b></h3>
+                            <p><b>For the novel variant of interest, we designed a ‘Novel variant annotation’ analysis to provide 5 annotation sections. </b>
+                                In details, information includes accessible chromatin, ChromHMM state, histone modification, transcription factor, 
+                                chromatin interaction, super-enhancer, promoter, gene, eQTL, GWAS, somatic mutation and SNV. Users can investigate the
+                                 potential functions of the novel variant according to annotation results in VARAdb with friendly interface. Users can 
+                                 not only manually input many novel variants (one variant with chrN position ref_allele alt_allele per line) but also upload 
+                                 a set of variants in a text file or a VCF file.</p>
+                            <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/new_variant_1.png" alt="">
+                            <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/new_variant_2.png" alt="">
+                            <p>Here, we provided a <b style="color:green">TERT promoter mutation (chr5:1295228:G>A)</b> as an example. Users can click 
+                                <b style="color:green">Analysis→Novel variant annotation→chr5→1295228→G→A→Super enhancer</b>
+                            the variant’s analysis results will be displayed on the next page.</p>
+                            <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/new_variant_3.png" alt="">
+                            <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/new_variant_4.png" alt="">
+                        </div>
+                        <div class="box box3-4-2" id="13">
+                            <h3><b>3.3.2. Pathway downstream analysis</b></h3>
+                            <p>To analyze complex<b> regulatory networks</b> formed by<b> pathways, transcription factors (TFs), common SNPs, and common SNP-associated genes</b>,
+                                 users can<b> input a gene set</b> of interest and <b>select a pathway database</b> to perform pathway downstream analysis. Users can not only manually 
+                                 input genes (one gene symbol per line) but also upload a gene set in a text file. In addition, VARAdb provided an apparent introduction of
+                                  the function at the bottom of the database. When analyzing, VARAdb will provide different indications explaining why there is no result.</p>
+                            <p>And VARAdb will identify significantly <b>enriched pathways</b> (calculated using hypergeometric test), downstream TFs, common SNPs affected TF motifs binding
+                                 and common SNP-associated genes. In addition, the false discovery rate (FDR) is also calculated to correct for multiple testing.</p>
+                            <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/pathway_downstream_1.png" alt="">
+                            <p>If users input other gene ID or alias, VARAdb can help to convert to gene symbol name.</p>
+                            <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/pathway_downstream_3.png" alt="">
+                            <p>The VARAdb will show the output table containing<b> summary information of enriched pathways</b>  <b style="color:blue">including  Pathway ID, Pathway name,
+                                         Pathway source, Annotated gene, Annotated gene number, Total gene number, TF and TF number, P value and FDR</b> Furthermore, 
+                                 detailed description of the regulatory networks can be obtained by clicking the <b>'Detail'</b> button.</p>
+                            <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/pathway_downstream_4.png" alt="">
+                            <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/pathway_downstream_5.png" alt="">
+                            <img class="dotted red" src="http://www.licpathway.net/VARAdb/public/img/help/pathway_downstream_6.png" alt="">
+                        </div>
+                    </div>
+                </div>
+             </div>
+         </div>
+    </section>
+    <script>
+        $('.menu li:nth-child(4)').click(function(){
+            $('.menu ul').toggleClass('active')
+        })
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+* {
+            margin: 0;
+            padding: 0;
+        }
+        .display{
+            display: none;
+        }
+        .con2 table {
+            border-collapse: collapse;
+            text-align: center;
+        }
+        .con2 table td:nth-child(1),table td:nth-child(2){
+            width:100px;
+        }
+        .con2 table td:nth-child(5),table td:nth-child(6),table td:nth-child(7),table td:nth-child(8){
+            width: 110px;
+        }
+        .con2 table td:nth-child(3){
+            width:60px;
+        }
+        .con2 table td:nth-child(4){
+            width: 80px;
+        }
+
+        .con2 table td:nth-child(7),.con2 table td:nth-child(8){
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .con2 table td, table th {
+            border: 1px solid #ddd;
+            color: #666;
+            height: 30px;
+        }
+
+        .con2 table thead th {
+            background-color: #CCE8EB;
+            width: 100px;
+        }
+
+        .con2 table tr:nth-child(odd) {
+            background: #fff;
+        }
+
+        .con2 table tr:nth-child(even) {
+            background: #f1f3fd;
+        }
+
+        .con2 .disno {
+            display: none;
+        }
+
+        .con2 .btc {
+            color: black;
+            padding: 8px 10px;
+            text-decoration: none;
+            transition: background-color .3s;
+            border: 1px solid #ddd;
+        }
+
+        .con2 ul.pagination {
+            display: inline-block;
+            padding: 0;
+            margin: 0;
+        }
+
+        .con2 ul.pagination li {
+            display: inline;
+        }
+
+        .con2 .bg ul.pagination li a {
+            color: black;
+            padding:1px 10px 7px;
+            text-decoration: none;
+            transition: background-color .3s;
+            border: 1px solid #ddd;
+        }
+
+        .con2 ul.pagination li a.active {
+            background-color: #4CAF50;
+            color: white;
+            border: 1px solid #4CAF50;
+        }
+
+        .con2 ul.pagination li a:hover:not(.active), .btc:hover {
+            background-color: #ddd;
+        }
+
+        .con2 .inputc {
+            width: 61px;
+            font-size: 18px;
+        }
+
+        .con2 .page_select {
+            font-size: 17px;
+        }
+    
+        a{
+            text-decoration: none;
+        }
+        .xian{
+            width:1200px;
+            height:15px;
+            margin: 0 auto;
+        }
+        
+        header {
+            width:100%;
+            height:27px;
+            background-color: #f8f8f8;
+            padding: 20px ;
+            border-bottom: 1px solid #e7e7e7;
+            position: fixed;
+            top:0;
+        }
+        
+        .container {
+            height:27px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            height:27px;
+            font-size: 33px;
+            line-height: 27px;
+            font-weight: bold;
+            text-shadow: 2px 2px 1px rgba(0,0,0,0.5);
+            color:orange;
+            margin-left: 10px;
+        }
+        
+        header .menu {
+            display: flex;
+            list-style: none;
+            margin-right: 15px;
+            transition: all 1s linear;
+            padding-right: 25px;
+        }
+        
+         .menu>li {
+            position: relative;
+            display: inline-block;
+            width:120px;
+            height:35px;
+            white-space: nowrap;
+            text-align: center;
+            line-height: 35px;
+            margin-left: 3px;
+        }
+        
+        
+        .menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            line-height: 35px;
+            display: block;
+        }
+        .menu li .sp{
+            display: inline-block;
+            height:0px;
+            width:0px;
+            border-top: 5px solid black;
+            border-bottom:5px solid transparent ;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            position: relative;
+            top:2.5px;
+        }
+        .menu ul{
+            display: none;
+            background-color: rgb(228, 223, 223);
+            color:black;
+            position: absolute;
+            left: 0px;
+            top:40px;
+            width: 200px;
+        }
+        .menu :nth-child(4) .active {
+            display: block;
+        }
+        .menu ul li{
+            font-size: 12px;
+            list-style: none;
+        }
+        .active{
+            border-top: 1.5px solid black;
+            border-bottom: 1.5px solid black;
+        }
+        
+        .menu li:hover {
+            border-top: 1.5px solid black;
+            border-bottom: 1.5px solid black;
+        }
+        section .c{
+            margin-top: 27px;
+            width:1200px;
+            height:150px;
+            margin:30px auto;
+            position: relative;
+            overflow: hidden;
+
+        }
+        section .c .c1{
+            width:580px;
+            height:50px;
+            border-radius: 25px;
+            text-align:center;
+            font-size: 20px;
+            line-height: 50px;
+            background-color: black;
+            color:white;
+             position: absolute;
+            bottom: 0px;
+            left:0
+           
+        }
+        section .c .c2{
+            width:580px;
+            height:50px;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 20px;
+            line-height: 50px;
+            background-color: rgb(111, 114, 114);
+            color:white;
+             position: absolute;
+            bottom: 0px;
+            right:0;
+
+        }
+        section .box1{
+            width:1200px;
+            height:150px;
+            margin:30px auto;
+            
+        }
+        section .box1 img{
+            width:30px;
+        }
+        section .box1 span{
+            color:red;
+            font-size: 15px;
+        }
+        section .box2{
+            width:1200px;
+            height:100px;
+            margin:30px auto;
+        }
+        section .box2 .con1 ,.box2 .con2{
+            width:1200px;
+            height:50px;
+            margin: 0 auto;
+            font-size: 0;
+        }
+        section .box2 .con1 .a,.box2 .con2 .a{
+            box-sizing: border-box;
+            background-color: #5bc0de;
+            width:100px;
+            height:50px;
+            display: inline-block; 
+            padding: 6px 12px;
+            font-size: 14px;
+            text-align: center;
+            cursor: pointer;
+            border:1px solid #ccc;
+            border-radius: 4px;
+            vertical-align: middle;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        section .box2 .con1 .b ,.box2 .con2 .b{
+            color:white;
+        }
+        section .box2 .con1 .c,.box2 .con2 .c{
+            color:black;
+            background-color: #fff;
+        }
+        section .box3{
+            width:1200px;
+            height:1100px;
+            margin:30px auto;
+        }
+        .box3 .title1{
+            font-size: 25px;
+        }
+        section .box3 .con1{
+            width:25%;
+            height:270px;
+            border:1px solid black;
+            float:left;
+        }
+        .box3 .con1 tr td:nth-child(2){
+            width:110px;
+            text-align: right;
+        }
+        .box3  .con1 table td{
+            height:20px;
+           padding:10px; 
+           border-top: 1px solid black;
+        }
+        .box3 .con1 .title4 td:nth-child(1){
+            padding: 0px 0px 0px 10px;
+            width:160px;
+            font-size: 14px;
+        }
+        .box3 .con1 .title4 td:nth-child(2){ 
+            width:110px;
+        }
+        .box3 .biao{
+            width:100%;
+            height:50px;
+            float: left;
+            margin-top: 20px;
+        }
+        .box3 .biao ul li{
+            display: inline-block;
+            width:30px;
+            height:30px;
+            padding-left: 0;
+            margin:20px 0;
+            border-radius: 4px;
+            background-color:white ;
+            color:rgb(85, 85, 182);
+            text-align: center;
+        }
+        .box3 .con1 .active{
+            background-color: rgb(107, 107, 193);
+            color:white;
+        }
+        .box3  .biao li{
+            float:left;
+            list-style-type: none;
+        }
+        .box3 .title2{
+            width:300px;
+            height:138px;
+            margin-top: 90px;
+            border:1px solid black;
+        }
+        .box3 .title3{
+            width:300px;
+            height:143px;
+            border:1px solid black;
+            margin-top: 30px;
+        }
+        .box3 .title4{
+            width:300px;
+            height:126px;
+            border:1px solid black;
+            margin-top: 30px;
+        }
+        .box3 .con2{
+            width:880px;
+            margin-top: 35px;
+            float:right;
+        }
+
+        .box3 .con2 .sou{
+            float:right;
+        }
+        .box3 .con2 img{
+            height:20px;
+        }
+        .box3 .con2 .bg{
+            width:100%;
+            height:1000px;
+            margin-top: 50px;
+        }
+         .box3 .con2 .bg td:nth-child(8){
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 110px;
+        }
+        footer{
+            width:100%;
+            height:125px;
+            background-color: #333;
+            clear: both;
+        }
+        footer .cen{
+            width:1200px;
+            height:125px;
+            margin: 0 auto;
+        } 
+        footer .c1,footer .c2,footer .c3,footer .c4 ,footer .c5{ 
+            width:240px;
+            height:125px;
+            float:left;
+            text-align: center;
+            font-size: 15px;
+        }
+        footer .c5{
+            position: relative;
+        }
+        footer .c1 a ,footer .c2 a,footer .c3 a ,footer .c4 a{
+           padding: 10px;
+           display: inline-block;
+           color:white
+        }
+        footer b{
+            color:white
+        }
+        footer .c4 .a1{
+            color:red;
+        }
+        footer .c5 a{
+            position: absolute;
+            display: block;
+            width:120px;
+            font-size: 20px;
+            background-color:red;
+            color:white;
+            padding: 10px;
+            bottom: 5px;
+        }
+       

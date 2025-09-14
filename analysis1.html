@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./analysis1.css">
+</head>
+<body>
+     <header>
+        <div class="container">
+            <div class="logo"><i>VARA</i>db</div>
+                <div class="menue">
+                <ul class="menu">
+                    <li><a href="./shouye.html">Home</a></li>
+                    <li><a href="./首页-browse.html">Browse</a></li>
+                    <li><a href="./search.html">Search</a></li>
+                    <li  class="active"><a href="#">Analysis <span class="sp"></span></a>
+                    <ul>
+                        <li><a href="./analysis1.html">Novel variant annotation</a></li>
+                        <li><a href="./analysis2.html">Pathway downstream analysis</a></li>
+                    </ul>
+                    </li>
+                    <li><a href="./Genome-Brower.html">Genome-Browser</a></li>
+                    <li><a href="./statistics.html">Statistics</a></li>
+                    <li><a href="#">Download</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="./help.css">Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <section>
+         <div class="po"><img src="./17.png" alt=""></div>
+         <div class="tu2">
+                <div class="z1"><h3 style="margin-left: 20px;">Novel variant annotation</h3></div>
+                <div class="z2">
+                    <div class="c1">
+                        <form action="">
+                            <p>List of novel variant(s).</p>
+                            <textarea name="" id="" placeholder="ChrN Position Ref_allele Alt_allele"></textarea>
+                            <br style="height:15px;">
+                          <b> or <input type="radio">upload a text file (chr position ref_allele alt_allele are Tab delimited. one variant per line)</b>
+                          <input type="file" style="width:200px;">
+                          <button type="button"><span><b><a href="">Example of Upload File</a></b></span></button>
+                          <div style="width:100%;height:60px;margin-top: 15px;margin-bottom: 15px;">or<b><input type="radio">upload a VCF file (one variant per line)</b>
+                          <input type="file" style="width:200px;">
+                          <button type="button"><span><b><a href="">Example of Upload File</a></b></span></button></div>
+                        <div class="xuan1"><span>Annotation</span>
+                        <select name="" id="" style="height:31.33px; float:left;width:322px;">
+                            <option value="">SNV</option>
+                            <option value="">Somatic mutation</option>
+                            <option value="">GWAS</option>
+                            <option value="">Enhancer</option>
+                            <option value="" selected>Super Enhancer</option>
+                            <option value="">Promoter</option>
+                            <option value="">Chromatin interaction</option>
+                            <option value="">Transcription factor</option>
+                            <option value="">Gene</option>
+                            <option value="">Accessible chromatin</option>
+                            <option value="">ChromHMM state</option>
+                            <option value="">Histone modification</option>
+                        </select>
+                        </div>
+                        <div class="xuan2">
+                            <span>Sub type</span>
+                            <select name="" id="" style="float:left;height:31.33px;margin-top: 3px;width:338px">
+                                <option value="" style="padding-left: 13px;">Super Enhancer</option>
+                            </select>
+                        </div>
+                        <div class="btn">
+                             <button type="button" class="btn1">submit</button>
+                             <button type="button" class="btn2">reset</button>
+                             <button type="button" class="btn3">example</button>
+                        </div>
+                        </form>
+                    </div>
+                    <div class="c2">
+                <div class="con1">
+                    <div class="zi"><strong>Regulatory infomation</strong></div>
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/TF.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/super_enhancer.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/promoter.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/histone.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/Enhancer.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/Enhancer.svg" alt="">
+                </div>
+                <div class="con2">
+                    <div class="pic1"><b><h5>Related genes</h5></b>
+                    <img src="	http://www.licpathway.net/VARAdb/public/img/analysis/gene.svg" alt="">
+                    </div>
+                    <div class="pic2">
+                        <b><h5>Chromatin accessibility</h5></b>
+                        <img src="http://www.licpathway.net/VARAdb/public/img/analysis/Accessible_chromatin.svg" alt="">
+                    </div>
+                    <div class="pic3">
+                        <b><h5>Chromatin interaction</h5></b>
+                        <img src="	http://www.licpathway.net/VARAdb/public/img/analysis/chromatin_interaction.svg" alt="">
+                    </div>
+                </div>
+                <div class="con3">
+                    <b><h5>Variation information</h5></b>
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/GWAS.svg" alt="">
+                    <img src="	http://www.licpathway.net/VARAdb/public/img/analysis/eQTL.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/somatic_mutation.svg" alt="">
+                    <img src="http://www.licpathway.net/VARAdb/public/img/analysis/SNV.svg" alt="">
+                </div>
+                </div>
+            
+         </div>
+    </section>
+    <footer>
+        <div class="cen">
+        <div class="c1"> 
+            <a href="shouye.html">Home</a><br>
+            <a href="">Browse</a><br>
+            <a href="">Search</a>
+        </div>    
+        <div class="c2">
+            <a href="">Download</a><br>
+            <a href="">Statistics</a><br>
+            <a href="">Genome-Browser</a>
+        </div>    
+        <div class="c3">
+            <a href="">Contact</a><br>
+            <a href="">help</a>
+        </div>    
+        <div class="c4">
+            <a href="">黑ICP备16009434号-1</a><br>
+            <b>Copyright © HMU</b><br>
+            <a href="" class="a1">Li C Lab</a>
+        </div>    
+        <div class="c5"><a href="./analysis1.html">Back to top</a></div>
+        </div>
+    </footer>
+</body>
+</html>
